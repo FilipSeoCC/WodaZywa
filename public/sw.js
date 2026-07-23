@@ -1,10 +1,20 @@
-const CACHE_NAME = "wodazywa-shell-v1";
-const SHELL_URLS = ["/", "/manifest.json"];
+const CACHE_NAME = "wodazywa-static-v2";
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_URLS)).catch(() => {}),
+// Only ever cache content-hashed / non-personalized static assets. Never the
+// app shell itself ("/"), any Next.js data route, or anything cross-origin
+// (Supabase API calls) - those carry per-user household data and must always
+// go straight to the network, or a stale/other-account response could get
+// served after logout, account switch, or while offline.
+function isCacheableStaticAsset(url) {
+  if (url.origin !== self.location.origin) return false;
+  return (
+    url.pathname.startsWith("/_next/static/") ||
+    url.pathname.startsWith("/icons/") ||
+    url.pathname === "/manifest.json"
   );
+}
+
+self.addEventListener("install", () => {
   self.skipWaiting();
 });
 
@@ -17,18 +27,21 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Network-first: always try to get fresh stock data, fall back to the
-// cached shell only when fully offline.
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
+  const url = new URL(event.request.url);
+  if (!isCacheableStaticAsset(url)) return; // let the browser handle it normally
+
   event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        return response;
-      })
-      .catch(() => caches.match(event.request)),
+    caches.match(event.request).then(
+      (cached) =>
+        cached ||
+        fetch(event.request).then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          return response;
+        }),
+    ),
   );
 });

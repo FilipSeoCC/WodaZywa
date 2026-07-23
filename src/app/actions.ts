@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getSiteOrigin } from "@/lib/site-url";
 
 export async function signUpWithPassword(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim();
@@ -11,7 +12,7 @@ export async function signUpWithPassword(formData: FormData) {
   if (password.length < 6) return { error: "Hasło musi mieć min. 6 znaków." };
 
   const supabase = await createClient();
-  const origin = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3210";
+  const origin = getSiteOrigin();
 
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -202,7 +203,10 @@ export async function addToShoppingList(householdId: string, productId: string) 
     .from("shopping_list_items")
     .insert({ household_id: householdId, product_id: productId, added_by: user.id });
 
-  if (error) return { error: error.message };
+  // 23505 = unique_violation - the partial unique index means this product
+  // is already on the active list, which is not an error from the user's
+  // point of view (they just get what they wanted).
+  if (error && error.code !== "23505") return { error: error.message };
 
   revalidatePath("/shopping-list");
   return { ok: true };

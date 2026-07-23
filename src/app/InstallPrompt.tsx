@@ -36,7 +36,8 @@ export function InstallPrompt() {
       <p className="mt-1 text-slate-300">
         Stuknij ikonę <span className="font-semibold">Udostępnij</span> na dole Safari, a potem{" "}
         <span className="font-semibold">&bdquo;Dodaj do ekranu początkowego&rdquo;</span>. Tak zainstalowana
-        appka działa jak natywna i tylko wtedy dostaniesz na iPhonie powiadomienia o wodzie.
+        appka otwiera się na pełnym ekranie jak natywna. Powiadomienia push jeszcze nie działają —
+        na razie dźwięk i wibracja przy krytycznym zapasie pojawiają się tylko gdy appka jest otwarta.
       </p>
     </div>
   );
