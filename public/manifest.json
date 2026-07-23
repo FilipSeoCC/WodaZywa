@@ -1,0 +1,15 @@
+{
+  "name": "Czy Ninka ma wodę?",
+  "short_name": "Ninka woda",
+  "description": "Domowy licznik zapasu wody (i nie tylko) dla Twojego gospodarstwa",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f0f9ff",
+  "theme_color": "#0ea5e9",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

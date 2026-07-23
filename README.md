@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Czy Ninka ma wodę? 💧
 
-## Getting Started
+Lekka PWA do zarządzania domowym zapasem wody (i innych produktów) dla wspólnego gospodarstwa domowego. Next.js (App Router) + Supabase (Postgres, Auth, Realtime).
 
-First, run the development server:
+## Uruchomienie lokalnie
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Appka wystartuje na `http://localhost:3210` (celowo nie na `:3000`, żeby nie kolidować z innymi projektami).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Wymagany plik `.env.local` (patrz `.env.local.example`):
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+```
 
-## Learn More
+## Baza danych (Supabase)
 
-To learn more about Next.js, take a look at the following resources:
+Migracje SQL są w `supabase/migrations/`, uruchom je **w kolejności** w Supabase SQL editor (Dashboard → SQL Editor → wklej i uruchom każdy plik):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. `0001_init.sql` — schemat, RLS, funkcje `apply_stock_change`, `create_household`, `join_household_via_invite`
+2. `0002_realtime.sql` — włącza Supabase Realtime dla `product_stock`, `stock_operations`, `shopping_list_items`
+3. `0003_v2.sql` — `undo_last_stock_operation`, `create_product`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Alternatywnie, jeśli masz zainstalowane [Supabase CLI](https://supabase.com/docs/guides/cli) i podlinkowany projekt: `supabase db push`.
 
-## Deploy on Vercel
+## Architektura (skrót)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Auth**: Supabase Auth, e-mail + hasło (rejestracja wymaga potwierdzenia e-mail zgodnie z domyślnymi ustawieniami Supabase)
+- **Stan bieżący** vs **historia**: `product_stock` trzyma aktualną ilość, `stock_operations` to niezmienny log każdej zmiany. Każda zmiana idzie przez atomową funkcję `apply_stock_change` (Postgres, `SELECT ... FOR UPDATE`), więc dwa jednoczesne kliknięcia nigdy się nie zgubią
+- **Realtime**: zmiany stanu synchronizują się między urządzeniami przez Supabase Realtime (`src/app/RealtimeListener.tsx`) — bez pollingu
+- **RLS**: każda tabela domenowa filtrowana przez `is_household_member()`, więc dane jednego domku nigdy nie wyciekają do innego
+- **PWA**: `public/manifest.json` + `public/sw.js` (network-first shell cache) + banner „dodaj do ekranu głównego" dla iOS Safari (`InstallPrompt.tsx`), bo iOS nie ma natywnego prompta instalacji
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Branding — ważna uwaga prawna
+
+Wizualizacja butelki (`src/app/BottleIcon.tsx`) to **oryginalna, własna ilustracja** generycznej butelki wody gazowanej — celowo NIE kopiuje kształtu, etykiety ani logo Żywiec Zdrój. Repozytorium jest **publiczne** na GitHubie, więc użycie prawdziwego znaku towarowego/opakowania byłoby ryzykiem prawnym. Jeśli chcesz nawiązać mocniej do konkretnej marki, rozważ najpierw ustawienie repo jako prywatne.
+
+## Status / roadmap
+
+Zbudowane: auth, domki + zaproszenia kodem, wiele produktów, szybkie akcje (-1/+1/paczka/korekta), cofnięcie ostatniej zmiany, historia, lista zakupów (auto + ręczna), alerty (wibracja + dźwięk) przy stanie krytycznym, Realtime, PWA.
+
+Odłożone świadomie na V2+: statystyki zużycia i przewidywanie końca zapasu (wymaga najpierw zebrania historii, żeby miały sens), web push (ograniczenia iOS — patrz `InstallPrompt.tsx`), skanowanie kodów kreskowych, widget, integracje głosowe.
