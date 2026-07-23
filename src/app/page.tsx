@@ -10,6 +10,7 @@ import { AlertEffects } from "@/app/AlertEffects";
 import { UndoButton } from "@/app/UndoButton";
 import { JoinedBanner } from "@/app/JoinedBanner";
 import { ElvisBadge } from "@/app/ElvisBadge";
+import { NotificationPopup, type CriticalNotification } from "@/app/NotificationPopup";
 
 export default async function HomePage({
   searchParams,
@@ -84,14 +85,39 @@ export default async function HomePage({
     { href: "/shopping-list", label: "Zakupy", icon: "🛍️" },
     { href: "/products", label: "Produkty", icon: "🧴" },
     { href: "/history", label: "Historia", icon: "📖" },
+    { href: "/podsumowanie", label: "Podsumowanie", icon: "🔔" },
     { href: "/household", label: "Domek", icon: "🏡" },
   ];
+
+  const { data: unreadNotifications } = await supabase
+    .from("notifications")
+    .select("id, products(icon, name, unit, product_stock(current_qty))")
+    .eq("household_id", householdId)
+    .eq("type", "critical_stock")
+    .is("read_at", null)
+    .order("created_at", { ascending: true });
+
+  const criticalNotifications: CriticalNotification[] = (unreadNotifications ?? [])
+    .map((n) => {
+      const product = Array.isArray(n.products) ? n.products[0] : n.products;
+      if (!product) return null;
+      const stock = Array.isArray(product.product_stock) ? product.product_stock[0] : product.product_stock;
+      return {
+        id: n.id,
+        productIcon: product.icon,
+        productName: product.name,
+        qty: stock?.current_qty ?? 0,
+        unit: product.unit,
+      };
+    })
+    .filter((n): n is CriticalNotification => n !== null);
 
   return (
     <main className={`min-h-dvh bg-gradient-to-b ${toneBg[status]} px-5 pb-10 pt-8`}>
       <RealtimeListener householdId={householdId} />
       <AlertEffects status={status} qty={qty} />
       <JoinedBanner show={joined === "1"} />
+      <NotificationPopup notifications={criticalNotifications} />
       <div className="mx-auto flex max-w-md flex-col gap-6">
         <header className="flex flex-col gap-4">
           <div className="flex items-center justify-between">

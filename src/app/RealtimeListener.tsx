@@ -37,6 +37,16 @@ export function RealtimeListener({ householdId }: { householdId: string }) {
         },
         () => router.refresh(),
       )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "notifications",
+          filter: `household_id=eq.${householdId}`,
+        },
+        () => router.refresh(),
+      )
       .subscribe();
 
     return () => {

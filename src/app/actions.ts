@@ -224,6 +224,20 @@ export async function addToShoppingList(householdId: string, productId: string) 
   return { ok: true };
 }
 
+export async function dismissNotification(notificationId: string) {
+  const supabase = await createClient();
+  const { error } = await supabase
+    .from("notifications")
+    .update({ read_at: new Date().toISOString() })
+    .eq("id", notificationId);
+
+  if (error) return { error: error.message };
+
+  revalidatePath("/");
+  revalidatePath("/podsumowanie");
+  return { ok: true };
+}
+
 export async function resolveShoppingListItem(itemId: string) {
   const supabase = await createClient();
   const { error } = await supabase
