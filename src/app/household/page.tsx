@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentHouseholdId } from "@/lib/household";
 import { InviteButton } from "@/app/household/InviteButton";
+import { JoinAnotherHouseholdForm } from "@/app/household/JoinAnotherHouseholdForm";
 import { signOut } from "@/app/actions";
 
 export default async function HouseholdPage() {
@@ -58,6 +59,10 @@ export default async function HouseholdPage() {
       <section className="mb-6">
         <h2 className="mb-2 text-sm font-semibold text-slate-500">Zaproś domownika</h2>
         <InviteButton householdId={householdId} />
+      </section>
+
+      <section className="mb-6">
+        <JoinAnotherHouseholdForm />
       </section>
 
       <form action={signOut}>
