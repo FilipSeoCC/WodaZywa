@@ -5,19 +5,30 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getSiteOrigin } from "@/lib/site-url";
 
+// Only allow same-origin relative paths, so this can't be abused as an open redirect.
+function safeNext(next: FormDataEntryValue | null): string | null {
+  const value = String(next ?? "");
+  if (!value.startsWith("/") || value.startsWith("//")) return null;
+  return value;
+}
+
 export async function signUpWithPassword(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
+  const next = safeNext(formData.get("next"));
   if (!email || !password) return { error: "Podaj e-mail i hasło." };
   if (password.length < 6) return { error: "Hasło musi mieć min. 6 znaków." };
 
   const supabase = await createClient();
   const origin = getSiteOrigin();
+  const redirectTo = next
+    ? `${origin}/auth/callback?next=${encodeURIComponent(next)}`
+    : `${origin}/auth/callback`;
 
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: `${origin}/auth/callback` },
+    options: { emailRedirectTo: redirectTo },
   });
 
   if (error) return { error: error.message };
@@ -26,12 +37,13 @@ export async function signUpWithPassword(formData: FormData) {
     return { ok: true, needsConfirmation: true };
   }
 
-  redirect("/onboarding");
+  redirect(next ?? "/onboarding");
 }
 
 export async function signInWithPassword(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
+  const next = safeNext(formData.get("next"));
   if (!email || !password) return { error: "Podaj e-mail i hasło." };
 
   const supabase = await createClient();
@@ -39,7 +51,7 @@ export async function signInWithPassword(formData: FormData) {
 
   if (error) return { error: "Nieprawidłowy e-mail lub hasło." };
 
-  redirect("/");
+  redirect(next ?? "/");
 }
 
 export async function signOut() {
@@ -79,7 +91,7 @@ export async function joinHousehold(formData: FormData) {
   if (error) return { error: "Nie udało się dołączyć: " + error.message };
 
   revalidatePath("/");
-  redirect("/");
+  redirect("/?joined=1");
 }
 
 export async function createInvite(householdId: string) {

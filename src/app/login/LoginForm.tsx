@@ -13,7 +13,7 @@ async function signUpAction(_prev: ActionResult, formData: FormData) {
   return signUpWithPassword(formData);
 }
 
-export function LoginForm() {
+export function LoginForm({ next }: { next?: string }) {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [signInState, signInFormAction, signInPending] = useActionState<ActionResult, FormData>(
     signInAction,
@@ -57,6 +57,7 @@ export function LoginForm() {
 
       {mode === "signin" ? (
         <form action={signInFormAction} className="flex flex-col gap-3">
+          {next && <input type="hidden" name="next" value={next} />}
           <input
             type="email"
             name="email"
@@ -82,6 +83,7 @@ export function LoginForm() {
         </form>
       ) : (
         <form action={signUpFormAction} className="flex flex-col gap-3">
+          {next && <input type="hidden" name="next" value={next} />}
           <input
             type="email"
             name="email"

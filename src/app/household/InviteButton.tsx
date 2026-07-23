@@ -7,6 +7,9 @@ export function InviteButton({ householdId }: { householdId: string }) {
   const [isPending, startTransition] = useTransition();
   const [code, setCode] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const link = code && typeof window !== "undefined" ? `${window.location.origin}/join/${code}` : null;
 
   return (
     <div className="rounded-2xl bg-slate-50 p-5">
@@ -15,6 +18,7 @@ export function InviteButton({ householdId }: { householdId: string }) {
         onClick={() =>
           startTransition(async () => {
             setError(null);
+            setCopied(false);
             const res = await createInvite(householdId);
             if (res.error) setError(res.error);
             else if (res.code) setCode(res.code);
@@ -27,12 +31,23 @@ export function InviteButton({ householdId }: { householdId: string }) {
 
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
 
-      {code && (
+      {link && (
         <div className="mt-4 rounded-xl bg-white p-4 text-center">
-          <p className="text-sm text-slate-500">Kod zaproszenia (ważny 14 dni):</p>
-          <p className="mt-1 text-2xl font-bold tracking-widest text-slate-900">{code}</p>
-          <p className="mt-2 text-xs text-slate-400">
-            Druga osoba wpisuje ten kod na ekranie &bdquo;Dołącz do domku&rdquo; po założeniu konta.
+          <p className="text-sm text-slate-500">Link zaproszenia (ważny 14 dni):</p>
+          <p className="mt-1 break-all text-sm font-medium text-pink-600">{link}</p>
+          <button
+            onClick={async () => {
+              await navigator.clipboard.writeText(link);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 2000);
+            }}
+            className="mt-3 rounded-full bg-violet-200 px-4 py-2 text-sm font-semibold text-violet-800 hover:bg-violet-300"
+          >
+            {copied ? "Skopiowano! ✓" : "📋 Kopiuj link"}
+          </button>
+          <p className="mt-3 text-xs text-slate-400">
+            Wyślij ten link drugiej osobie — po zalogowaniu/rejestracji wystarczy jedno kliknięcie,
+            bez ręcznego wpisywania kodu.
           </p>
         </div>
       )}

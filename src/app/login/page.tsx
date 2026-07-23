@@ -1,6 +1,12 @@
 import { LoginForm } from "./LoginForm";
 
-export default function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const { next } = await searchParams;
+
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center bg-gradient-to-b from-pink-100 via-violet-50 to-white px-6">
       <div className="w-full max-w-sm text-center">
@@ -13,7 +19,7 @@ export default function LoginPage() {
         <p className="mt-3 mb-8 text-slate-500">
           Zaloguj się albo załóż konto e-mailem i hasłem.
         </p>
-        <LoginForm />
+        <LoginForm next={next} />
       </div>
     </main>
   );

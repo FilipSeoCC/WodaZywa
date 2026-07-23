@@ -8,8 +8,15 @@ import { BottleVisual } from "@/app/BottleVisual";
 import { RealtimeListener } from "@/app/RealtimeListener";
 import { AlertEffects } from "@/app/AlertEffects";
 import { UndoButton } from "@/app/UndoButton";
+import { JoinedBanner } from "@/app/JoinedBanner";
+import { ElvisBadge } from "@/app/ElvisBadge";
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ joined?: string }>;
+}) {
+  const { joined } = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -84,6 +91,7 @@ export default async function HomePage() {
     <main className={`min-h-dvh bg-gradient-to-b ${toneBg[status]} px-5 pb-10 pt-8`}>
       <RealtimeListener householdId={householdId} />
       <AlertEffects status={status} qty={qty} />
+      <JoinedBanner show={joined === "1"} />
       <div className="mx-auto flex max-w-md flex-col gap-6">
         <header className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
@@ -91,9 +99,7 @@ export default async function HomePage() {
               <p className="text-sm text-violet-400">{household?.name}</p>
               <h1 className="text-xl font-bold text-slate-900">Czy Ninka ma wodę?</h1>
             </div>
-            <span className="flex items-center gap-1 rounded-full bg-white/70 px-3 py-1.5 text-xs font-semibold text-pink-600 shadow-sm">
-              🐶 Elvis czuwa
-            </span>
+            <ElvisBadge />
           </div>
 
           <nav className="flex flex-wrap gap-2">
