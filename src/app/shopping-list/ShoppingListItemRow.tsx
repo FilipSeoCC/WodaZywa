@@ -27,7 +27,7 @@ export function ShoppingListItemRow({
       <button
         disabled={isPending}
         onClick={() => startTransition(async () => { await resolveShoppingListItem(itemId); })}
-        className="rounded-lg bg-sky-500 px-3 py-2 text-sm font-semibold text-white disabled:opacity-60"
+        className="rounded-lg bg-pink-300 px-3 py-2 text-sm font-semibold text-pink-950 disabled:opacity-60"
       >
         Kupione ✓
       </button>

@@ -15,7 +15,7 @@ export function JoinAnotherHouseholdForm() {
 
   if (!open) {
     return (
-      <button onClick={() => setOpen(true)} className="text-sm text-sky-600 underline">
+      <button onClick={() => setOpen(true)} className="text-sm text-pink-500 underline">
         Dołącz do innego domku kodem zaproszenia
       </button>
     );
@@ -54,7 +54,7 @@ export function JoinAnotherHouseholdForm() {
         <button
           type="submit"
           disabled={pending}
-          className="flex-1 rounded-xl bg-slate-800 px-4 py-3 font-semibold text-white disabled:opacity-60"
+          className="flex-1 rounded-xl bg-violet-300 px-4 py-3 font-semibold text-violet-950 disabled:opacity-60"
         >
           {pending ? "Dołączam…" : "Dołącz"}
         </button>

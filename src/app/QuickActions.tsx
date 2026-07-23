@@ -31,14 +31,14 @@ export function QuickActions({
         <button
           disabled={isPending || currentQty <= 0}
           onClick={() => run(() => applyStockChange(productId, -1, "decrement", { note: "Wypiłem jedną" }))}
-          className="rounded-2xl bg-white px-4 py-5 text-lg font-semibold text-slate-800 shadow-sm ring-1 ring-slate-200 transition active:scale-95 disabled:opacity-40"
+          className="rounded-3xl bg-violet-100 px-4 py-5 text-lg font-semibold text-violet-800 shadow-sm transition active:scale-95 disabled:opacity-40"
         >
           🥤 Wypiłem jedną
         </button>
         <button
           disabled={isPending}
           onClick={() => run(() => applyStockChange(productId, 1, "increment", { note: "+1 ręcznie" }))}
-          className="rounded-2xl bg-white px-4 py-5 text-lg font-semibold text-slate-800 shadow-sm ring-1 ring-slate-200 transition active:scale-95 disabled:opacity-40"
+          className="rounded-3xl bg-emerald-100 px-4 py-5 text-lg font-semibold text-emerald-800 shadow-sm transition active:scale-95 disabled:opacity-40"
         >
           ➕ Dodaj jedną
         </button>
@@ -51,9 +51,9 @@ export function QuickActions({
               }),
             )
           }
-          className="rounded-2xl bg-sky-500 px-4 py-5 text-lg font-semibold text-white shadow-sm transition active:scale-95 disabled:opacity-40"
+          className="rounded-3xl bg-pink-300 px-4 py-5 text-lg font-semibold text-pink-950 shadow-sm transition active:scale-95 disabled:opacity-40"
         >
-          🛒 Dokupiłem paczkę ({restockQty})
+          🛍️ Dokupiłem paczkę ({restockQty})
         </button>
         <button
           disabled={isPending}
@@ -61,7 +61,7 @@ export function QuickActions({
             setCorrectionValue(currentQty);
             setShowCorrection(true);
           }}
-          className="rounded-2xl bg-slate-100 px-4 py-5 text-lg font-semibold text-slate-700 shadow-sm transition active:scale-95 disabled:opacity-40"
+          className="rounded-3xl bg-amber-100 px-4 py-5 text-lg font-semibold text-amber-800 shadow-sm transition active:scale-95 disabled:opacity-40"
         >
           ✏️ Ustaw dokładnie
         </button>
@@ -78,12 +78,12 @@ export function QuickActions({
               min={0}
               value={correctionValue}
               onChange={(e) => setCorrectionValue(Number(e.target.value))}
-              className="mb-4 w-full rounded-xl border border-slate-200 px-4 py-3 text-xl outline-none focus:border-sky-400"
+              className="mb-4 w-full rounded-2xl border border-pink-200 px-4 py-3 text-xl outline-none focus:border-pink-400"
             />
             <div className="flex gap-3">
               <button
                 onClick={() => setShowCorrection(false)}
-                className="flex-1 rounded-xl bg-slate-100 px-4 py-3 font-semibold text-slate-700"
+                className="flex-1 rounded-2xl bg-slate-100 px-4 py-3 font-semibold text-slate-700"
               >
                 Anuluj
               </button>
@@ -98,7 +98,7 @@ export function QuickActions({
                   );
                   setShowCorrection(false);
                 }}
-                className="flex-1 rounded-xl bg-sky-500 px-4 py-3 font-semibold text-white"
+                className="flex-1 rounded-2xl bg-pink-300 px-4 py-3 font-semibold text-pink-950"
               >
                 Zapisz
               </button>

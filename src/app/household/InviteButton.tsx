@@ -20,7 +20,7 @@ export function InviteButton({ householdId }: { householdId: string }) {
             else if (res.code) setCode(res.code);
           })
         }
-        className="rounded-xl bg-sky-500 px-4 py-3 font-semibold text-white hover:bg-sky-600 disabled:opacity-60"
+        className="rounded-xl bg-pink-300 px-4 py-3 font-semibold text-pink-950 hover:bg-pink-400 disabled:opacity-60"
       >
         {isPending ? "Generuję…" : "Wygeneruj zaproszenie"}
       </button>

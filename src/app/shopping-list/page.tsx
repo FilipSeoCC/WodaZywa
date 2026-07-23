@@ -47,7 +47,7 @@ export default async function ShoppingListPage() {
     <main className="mx-auto max-w-md px-5 py-8">
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-xl font-bold text-slate-900">Lista zakupów</h1>
-        <Link href="/" className="text-sm text-sky-600">
+        <Link href="/" className="text-sm text-pink-500">
           ← Wróć
         </Link>
       </div>

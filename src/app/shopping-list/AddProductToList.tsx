@@ -32,7 +32,7 @@ export function AddProductToList({
       <button
         disabled={isPending || !selected}
         onClick={() => startTransition(async () => { await addToShoppingList(householdId, selected); })}
-        className="rounded-xl bg-slate-800 px-4 py-3 font-semibold text-white disabled:opacity-60"
+        className="rounded-xl bg-violet-300 px-4 py-3 font-semibold text-violet-950 disabled:opacity-60"
       >
         Dodaj
       </button>

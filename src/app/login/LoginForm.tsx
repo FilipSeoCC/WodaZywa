@@ -26,9 +26,9 @@ export function LoginForm() {
 
   if (signUpState?.needsConfirmation) {
     return (
-      <div className="rounded-2xl bg-sky-50 p-6 text-center text-sky-900">
+      <div className="rounded-2xl bg-pink-50 p-6 text-center text-pink-900">
         <p className="text-lg font-semibold">Sprawdź skrzynkę! 📬</p>
-        <p className="mt-1 text-sm text-sky-700">
+        <p className="mt-1 text-sm text-pink-700">
           Wysłaliśmy link potwierdzający na Twój e-mail. Kliknij go, żeby aktywować konto, a
           potem zaloguj się tutaj.
         </p>
@@ -38,18 +38,18 @@ export function LoginForm() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex rounded-xl bg-slate-100 p-1 text-sm font-medium">
+      <div className="flex rounded-full bg-pink-50 p-1 text-sm font-medium">
         <button
           type="button"
           onClick={() => setMode("signin")}
-          className={`flex-1 rounded-lg py-2 transition ${mode === "signin" ? "bg-white shadow-sm text-slate-900" : "text-slate-500"}`}
+          className={`flex-1 rounded-full py-2 transition ${mode === "signin" ? "bg-white shadow-sm text-pink-700" : "text-pink-400"}`}
         >
           Zaloguj się
         </button>
         <button
           type="button"
           onClick={() => setMode("signup")}
-          className={`flex-1 rounded-lg py-2 transition ${mode === "signup" ? "bg-white shadow-sm text-slate-900" : "text-slate-500"}`}
+          className={`flex-1 rounded-full py-2 transition ${mode === "signup" ? "bg-white shadow-sm text-pink-700" : "text-pink-400"}`}
         >
           Zarejestruj się
         </button>
@@ -62,20 +62,20 @@ export function LoginForm() {
             name="email"
             required
             placeholder="ty@przyklad.pl"
-            className="rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-sky-400"
+            className="rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-pink-400"
           />
           <input
             type="password"
             name="password"
             required
             placeholder="Hasło"
-            className="rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-sky-400"
+            className="rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-pink-400"
           />
           {signInState?.error && <p className="text-sm text-red-600">{signInState.error}</p>}
           <button
             type="submit"
             disabled={signInPending}
-            className="rounded-xl bg-sky-500 px-4 py-3 font-semibold text-white transition hover:bg-sky-600 disabled:opacity-60"
+            className="rounded-full bg-pink-300 px-4 py-3 font-semibold text-pink-950 transition hover:bg-pink-400 disabled:opacity-60"
           >
             {signInPending ? "Logowanie…" : "Zaloguj się"}
           </button>
@@ -87,7 +87,7 @@ export function LoginForm() {
             name="email"
             required
             placeholder="ty@przyklad.pl"
-            className="rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-sky-400"
+            className="rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-pink-400"
           />
           <input
             type="password"
@@ -95,13 +95,13 @@ export function LoginForm() {
             required
             minLength={6}
             placeholder="Hasło (min. 6 znaków)"
-            className="rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-sky-400"
+            className="rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-pink-400"
           />
           {signUpState?.error && <p className="text-sm text-red-600">{signUpState.error}</p>}
           <button
             type="submit"
             disabled={signUpPending}
-            className="rounded-xl bg-slate-800 px-4 py-3 font-semibold text-white transition hover:bg-slate-900 disabled:opacity-60"
+            className="rounded-full bg-violet-300 px-4 py-3 font-semibold text-violet-950 transition hover:bg-violet-400 disabled:opacity-60"
           >
             {signUpPending ? "Rejestrowanie…" : "Zarejestruj się"}
           </button>

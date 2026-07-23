@@ -42,7 +42,7 @@ export function OnboardingForms() {
         <button
           type="submit"
           disabled={createPending}
-          className="rounded-xl bg-sky-500 px-4 py-3 font-semibold text-white hover:bg-sky-600 disabled:opacity-60"
+          className="rounded-xl bg-pink-300 px-4 py-3 font-semibold text-pink-950 hover:bg-pink-400 disabled:opacity-60"
         >
           {createPending ? "Tworzę…" : "Utwórz domek"}
         </button>
@@ -71,7 +71,7 @@ export function OnboardingForms() {
         <button
           type="submit"
           disabled={joinPending}
-          className="rounded-xl bg-slate-800 px-4 py-3 font-semibold text-white hover:bg-slate-900 disabled:opacity-60"
+          className="rounded-xl bg-violet-300 px-4 py-3 font-semibold text-violet-950 hover:bg-violet-400 disabled:opacity-60"
         >
           {joinPending ? "Dołączam…" : "Dołącz do domku"}
         </button>

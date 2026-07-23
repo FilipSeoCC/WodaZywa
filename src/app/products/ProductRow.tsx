@@ -45,7 +45,7 @@ export function ProductRow({ product, householdId }: { product: Product; househo
         </p>
       </div>
       <div className="flex gap-2 text-sm">
-        <button onClick={() => setEditing(true)} className="text-sky-600">
+        <button onClick={() => setEditing(true)} className="text-pink-500">
           Edytuj
         </button>
         <button

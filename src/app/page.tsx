@@ -67,27 +67,46 @@ export default async function HomePage() {
   }
 
   const toneBg: Record<string, string> = {
-    ok: "from-sky-100 to-white",
-    low: "from-amber-100 to-white",
-    critical: "from-orange-200 to-white",
-    empty: "from-red-200 to-white",
+    ok: "from-pink-100 via-violet-50 to-white",
+    low: "from-yellow-100 via-pink-50 to-white",
+    critical: "from-orange-200 via-pink-100 to-white",
+    empty: "from-rose-200 via-pink-100 to-white",
   };
+
+  const navItems = [
+    { href: "/shopping-list", label: "Zakupy", icon: "🛍️" },
+    { href: "/products", label: "Produkty", icon: "🧴" },
+    { href: "/history", label: "Historia", icon: "📖" },
+    { href: "/household", label: "Domek", icon: "🏡" },
+  ];
 
   return (
     <main className={`min-h-dvh bg-gradient-to-b ${toneBg[status]} px-5 pb-10 pt-8`}>
       <RealtimeListener householdId={householdId} />
       <AlertEffects status={status} qty={qty} />
       <div className="mx-auto flex max-w-md flex-col gap-6">
-        <header className="flex items-center justify-between">
-          <div>
-            <p className="text-sm text-slate-400">{household?.name}</p>
-            <h1 className="text-xl font-bold text-slate-900">Czy Ninka ma wodę?</h1>
+        <header className="flex flex-col gap-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-violet-400">{household?.name}</p>
+              <h1 className="text-xl font-bold text-slate-900">Czy Ninka ma wodę?</h1>
+            </div>
+            <span className="flex items-center gap-1 rounded-full bg-white/70 px-3 py-1.5 text-xs font-semibold text-pink-600 shadow-sm">
+              🐶 Elvis czuwa
+            </span>
           </div>
-          <nav className="flex gap-3 text-sm text-slate-500">
-            <Link href="/shopping-list">Zakupy</Link>
-            <Link href="/products">Produkty</Link>
-            <Link href="/history">Historia</Link>
-            <Link href="/household">Domek</Link>
+
+          <nav className="flex flex-wrap gap-2">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="flex items-center gap-1.5 rounded-full bg-white/80 px-3.5 py-2 text-sm font-medium text-violet-700 shadow-sm transition hover:bg-white active:scale-95"
+              >
+                <span>{item.icon}</span>
+                {item.label}
+              </Link>
+            ))}
           </nav>
         </header>
 

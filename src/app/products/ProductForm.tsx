@@ -123,7 +123,7 @@ export function ProductForm({
               else if (!initial) setValues(emptyInput);
             })
           }
-          className="flex-1 rounded-xl bg-sky-500 px-4 py-3 font-semibold text-white disabled:opacity-60"
+          className="flex-1 rounded-xl bg-pink-300 px-4 py-3 font-semibold text-pink-950 disabled:opacity-60"
         >
           {isPending ? "Zapisuję…" : submitLabel}
         </button>
