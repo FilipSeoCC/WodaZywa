@@ -56,6 +56,10 @@ export function OnboardingForms() {
           name="code"
           required
           placeholder="np. a1b2c3d4"
+          autoCapitalize="off"
+          autoCorrect="off"
+          autoComplete="off"
+          spellCheck={false}
           className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-sky-400"
         />
         <input

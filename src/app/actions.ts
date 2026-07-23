@@ -66,7 +66,7 @@ export async function createHousehold(formData: FormData) {
 }
 
 export async function joinHousehold(formData: FormData) {
-  const code = String(formData.get("code") ?? "").trim();
+  const code = String(formData.get("code") ?? "").trim().toLowerCase();
   const displayName = String(formData.get("displayName") ?? "").trim() || null;
   if (!code) return { error: "Podaj kod zaproszenia." };
 
