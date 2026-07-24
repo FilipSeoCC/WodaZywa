@@ -67,7 +67,7 @@ export default async function ShoppingListPage() {
           );
         })}
         {(!items || items.length === 0) && (
-          <p className="text-center text-slate-400">Lista jest pusta — wszystko pod kontrolą.</p>
+          <p className="text-center text-slate-500">Lista jest pusta — wszystko pod kontrolą.</p>
         )}
       </ul>
 

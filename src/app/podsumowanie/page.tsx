@@ -51,7 +51,7 @@ export default async function PodsumowaniePage() {
                     </>
                   )}
                 </span>
-                <span className="text-slate-400">
+                <span className="text-slate-500">
                   {new Date(n.created_at).toLocaleString("pl-PL")}
                 </span>
               </div>
@@ -60,7 +60,7 @@ export default async function PodsumowaniePage() {
           );
         })}
         {(!notifications || notifications.length === 0) && (
-          <p className="text-center text-slate-400">Brak alertów — Elvis nie ma nic do zgłoszenia.</p>
+          <p className="text-center text-slate-500">Brak alertów — Elvis nie ma nic do zgłoszenia.</p>
         )}
       </ul>
     </main>

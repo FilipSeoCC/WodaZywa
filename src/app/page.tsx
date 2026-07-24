@@ -116,13 +116,15 @@ export default async function HomePage({
     <main className={`min-h-dvh bg-gradient-to-b ${toneBg[status]} px-5 pb-10 pt-8`}>
       <RealtimeListener householdId={householdId} />
       <AlertEffects status={status} qty={qty} />
-      <JoinedBanner show={joined === "1"} />
-      <NotificationPopup notifications={criticalNotifications} />
+      <div className="fixed inset-x-4 top-4 z-50 flex flex-col gap-2">
+        <JoinedBanner show={joined === "1"} />
+        <NotificationPopup notifications={criticalNotifications} />
+      </div>
       <div className="mx-auto flex max-w-md flex-col gap-6">
         <header className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-violet-400">{household?.name}</p>
+              <p className="text-sm text-violet-500">{household?.name}</p>
               <h1 className="text-xl font-bold text-slate-900">Czy Ninka ma wodę?</h1>
             </div>
             <ElvisBadge />
@@ -148,10 +150,10 @@ export default async function HomePage({
             <BottleVisual qty={qty} />
           </div>
           <p className="mt-3 text-4xl font-extrabold text-slate-900">
-            {qty} <span className="text-lg font-medium text-slate-400">{mainProduct.unit}</span>
+            {qty} <span className="text-lg font-medium text-slate-500">{mainProduct.unit}</span>
           </p>
           {lastOp && lastActorName && (
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-slate-500">
               Ostatnia zmiana: {lastActorName} · {new Date(lastOp.created_at).toLocaleString("pl-PL")}
             </p>
           )}

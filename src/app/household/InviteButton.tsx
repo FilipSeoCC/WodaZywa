@@ -45,7 +45,7 @@ export function InviteButton({ householdId }: { householdId: string }) {
           >
             {copied ? "Skopiowano! ✓" : "📋 Kopiuj link"}
           </button>
-          <p className="mt-3 text-xs text-slate-400">
+          <p className="mt-3 text-xs text-slate-500">
             Wyślij ten link drugiej osobie — po zalogowaniu/rejestracji wystarczy jedno kliknięcie,
             bez ręcznego wpisywania kodu.
           </p>

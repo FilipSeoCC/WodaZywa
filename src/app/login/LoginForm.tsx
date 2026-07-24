@@ -42,14 +42,14 @@ export function LoginForm({ next }: { next?: string }) {
         <button
           type="button"
           onClick={() => setMode("signin")}
-          className={`flex-1 rounded-full py-2 transition ${mode === "signin" ? "bg-white shadow-sm text-pink-700" : "text-pink-400"}`}
+          className={`flex-1 rounded-full py-2 transition ${mode === "signin" ? "bg-white shadow-sm text-pink-700" : "text-pink-500"}`}
         >
           Zaloguj się
         </button>
         <button
           type="button"
           onClick={() => setMode("signup")}
-          className={`flex-1 rounded-full py-2 transition ${mode === "signup" ? "bg-white shadow-sm text-pink-700" : "text-pink-400"}`}
+          className={`flex-1 rounded-full py-2 transition ${mode === "signup" ? "bg-white shadow-sm text-pink-700" : "text-pink-500"}`}
         >
           Zarejestruj się
         </button>

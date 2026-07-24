@@ -18,9 +18,13 @@ export function JoinedBanner({ show }: { show: boolean }) {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-4 top-4 z-50 flex items-center justify-between gap-3 rounded-2xl bg-pink-300 px-4 py-3 text-pink-950 shadow-lg">
+    <div className="flex items-center justify-between gap-3 rounded-2xl bg-pink-300 px-4 py-3 text-pink-950 shadow-lg">
       <p className="text-sm font-semibold">🎉 Dołączyłeś/aś do domku! Elvis merda ogonem z radości.</p>
-      <button onClick={() => setVisible(false)} aria-label="Zamknij" className="text-pink-800">
+      <button
+        onClick={() => setVisible(false)}
+        aria-label="Zamknij"
+        className="shrink-0 rounded-full p-2 text-pink-800"
+      >
         ✕
       </button>
     </div>

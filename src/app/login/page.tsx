@@ -13,7 +13,7 @@ export default async function LoginPage({
         <div className="mb-2 text-5xl">💧🐶</div>
         <h1 className="text-2xl font-bold text-slate-900">Czy Ninka ma wodę?</h1>
         <p className="mt-1 text-xs font-semibold text-pink-500">nad zapasami czuwa Elvis</p>
-        <p className="mt-1 text-sm italic text-slate-400">
+        <p className="mt-1 text-sm italic text-slate-500">
           Aplikacja, która pilnuje domowych zapasów, zanim ich brak zdąży wywołać awanturę.
         </p>
         <p className="mt-3 mb-8 text-slate-500">

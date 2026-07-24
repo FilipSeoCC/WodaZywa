@@ -52,7 +52,7 @@ export default async function HistoryPage() {
                 <span className="font-semibold text-slate-800">
                   {product?.icon} {product?.name}
                 </span>
-                <span className="text-slate-400">
+                <span className="text-slate-500">
                   {new Date(op.created_at).toLocaleString("pl-PL")}
                 </span>
               </div>
@@ -60,12 +60,12 @@ export default async function HistoryPage() {
                 {nameByUser.get(op.user_id) ?? "domownik"} · {TYPE_LABEL[op.type] ?? op.type} ·{" "}
                 {op.delta > 0 ? `+${op.delta}` : op.delta} → {op.resulting_qty}
               </p>
-              {op.note && <p className="mt-0.5 text-xs text-slate-400">{op.note}</p>}
+              {op.note && <p className="mt-0.5 text-xs text-slate-500">{op.note}</p>}
             </li>
           );
         })}
         {(!operations || operations.length === 0) && (
-          <p className="text-center text-slate-400">Brak zmian jeszcze.</p>
+          <p className="text-center text-slate-500">Brak zmian jeszcze.</p>
         )}
       </ul>
     </main>

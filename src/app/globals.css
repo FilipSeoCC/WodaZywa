@@ -3,6 +3,13 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* This app has no dark-mode styles (no `dark:` classes anywhere) - its
+     pastel palette is designed for a light background only. Without this,
+     phones in dark mode render native form controls (inputs, dropdowns)
+     with a dark background and light text supplied by the browser itself,
+     which then collided with our light input backgrounds and made typed
+     text unreadable. */
+  color-scheme: light;
 }
 
 @theme inline {
@@ -12,15 +19,26 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+input,
+select,
+textarea {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+/* Browser autofill (saved passwords/emails) otherwise forces its own
+   background color, which can end up just as unreadable against our theme. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #0f172a;
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset;
+  box-shadow: 0 0 0px 1000px #ffffff inset;
+  transition: background-color 9999s ease-in-out 0s;
 }

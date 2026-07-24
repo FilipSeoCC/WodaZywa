@@ -27,7 +27,7 @@ export function InstallPrompt() {
           localStorage.setItem(DISMISS_KEY, "1");
           setShow(false);
         }}
-        className="absolute right-3 top-3 text-slate-400"
+        className="absolute right-3 top-3 rounded-full p-2 text-slate-300 hover:text-white"
         aria-label="Zamknij"
       >
         ✕

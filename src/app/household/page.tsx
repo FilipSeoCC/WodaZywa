@@ -48,7 +48,7 @@ export default async function HouseholdPage() {
               <span className="font-medium text-slate-800">
                 {m.display_name ?? "domownik"} {m.user_id === user.id && "(Ty)"}
               </span>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-slate-500">
                 dołączył {new Date(m.joined_at).toLocaleDateString("pl-PL")}
               </span>
             </li>

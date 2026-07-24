@@ -36,7 +36,7 @@ export default async function ProductsPage() {
           <ProductRow key={p.id} product={p} householdId={householdId} />
         ))}
         {(!products || products.length === 0) && (
-          <p className="text-center text-slate-400">Brak produktów jeszcze.</p>
+          <p className="text-center text-slate-500">Brak produktów jeszcze.</p>
         )}
       </div>
 

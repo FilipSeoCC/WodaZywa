@@ -22,7 +22,7 @@ export function ShoppingListItemRow({
         <p className="font-semibold text-slate-800">
           {icon} {name}
         </p>
-        <p className="text-xs text-slate-400">dodał(a): {addedByName}</p>
+        <p className="text-xs text-slate-500">dodał(a): {addedByName}</p>
       </div>
       <button
         disabled={isPending}

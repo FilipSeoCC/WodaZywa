@@ -39,7 +39,7 @@ export function ProductRow({ product, householdId }: { product: Product; househo
         <p className="font-semibold text-slate-800">
           {product.icon} {product.name}
         </p>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-slate-500">
           próg: {product.min_threshold} · krytyczny: {product.critical_threshold} · paczka:{" "}
           {product.default_restock_qty} {product.unit}
         </p>
@@ -58,7 +58,7 @@ export function ProductRow({ product, householdId }: { product: Product; househo
         <button
           disabled={isPending}
           onClick={() => startTransition(async () => { await toggleArchiveProduct(product.id, !product.is_archived); })}
-          className="text-slate-400"
+          className="text-slate-500"
         >
           {product.is_archived ? "Przywróć" : "Archiwizuj"}
         </button>

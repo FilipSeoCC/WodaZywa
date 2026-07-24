@@ -18,7 +18,7 @@ export function UndoButton({ productId }: { productId: string }) {
             if (res?.error) setError(res.error);
           })
         }
-        className="text-sm font-medium text-slate-400 underline decoration-dotted hover:text-slate-600 disabled:opacity-50"
+        className="text-sm font-medium text-slate-500 underline decoration-dotted hover:text-slate-600 disabled:opacity-50"
       >
         {isPending ? "Cofam…" : "↩ Cofnij ostatnią zmianę"}
       </button>

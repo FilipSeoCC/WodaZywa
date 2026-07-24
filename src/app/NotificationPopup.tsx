@@ -28,7 +28,7 @@ export function NotificationPopup({ notifications }: { notifications: CriticalNo
   }
 
   return (
-    <div className="fixed inset-x-4 top-4 z-50 flex items-start justify-between gap-3 rounded-2xl bg-rose-300 px-4 py-3 text-rose-950 shadow-lg">
+    <div className="flex items-start justify-between gap-3 rounded-2xl bg-rose-300 px-4 py-3 text-rose-950 shadow-lg">
       <p className="text-sm font-semibold">
         🚨 Krytyczny zapas: {current.productIcon} {current.productName} — zostało {current.qty}{" "}
         {current.unit}!
@@ -39,7 +39,7 @@ export function NotificationPopup({ notifications }: { notifications: CriticalNo
       <button
         onClick={() => dismiss(current.id)}
         aria-label="Zamknij"
-        className="shrink-0 text-rose-800"
+        className="shrink-0 rounded-full p-2 text-rose-800"
       >
         ✕
       </button>

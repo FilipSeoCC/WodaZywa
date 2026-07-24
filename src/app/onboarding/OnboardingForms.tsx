@@ -48,7 +48,7 @@ export function OnboardingForms() {
         </button>
       </form>
 
-      <div className="text-center text-sm text-slate-400">albo</div>
+      <div className="text-center text-sm text-slate-500">albo</div>
 
       <form action={joinFormAction} className="flex flex-col gap-3 rounded-2xl bg-slate-50 p-5">
         <h2 className="font-semibold text-slate-800">Dołącz kodem zaproszenia</h2>
